@@ -6,13 +6,13 @@ import basePage from './basePage'
  * that we can then require on multiple pages
  */
 const searchModule = {
-  box: $('#search'),
-  results: $('.post-title'),
-  noResultsMsg: $('#no-results'),
+  box: $('input[type="text"], input[type="search"], input[placeholder*="Search"], input[placeholder*="search"]'),
+  results: $('a[href^="https://github.com/"]'),
+  noResultsMsg: $('*').withText(/not found|no results|no user/i),
 
   /**
-   * Search blog posts
-   * @param  {string}
+   * Search GitHub users
+   * @param  {string} text
    */
   async forText (text) {
     await t

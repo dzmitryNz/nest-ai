@@ -3,7 +3,7 @@ import minimist from 'minimist'
 
 // get env from cli or use default
 const args = minimist(process.argv.slice(2))
-const env = args.env || 'https://qualityshepherd.com/'
+const env = args.env || 'https://gh-users-search.netlify.app'
 const baseUrl = env.endsWith('/') ? env : `${env}/` // ensure ending slash
 
 const basePage = {

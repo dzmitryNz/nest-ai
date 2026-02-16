@@ -5,13 +5,13 @@ fixture`Search`.beforeEach(async t => {
 })
 
 test('should return search results', async t => {
-  await homePage.search.forText('testcafe')
+  await homePage.search.forText('octocat')
 
   await t.expect(homePage.search.results.count).gt(0)
 })
 
 test('unfound search term should return no results', async t => {
-  await homePage.search.forText('sfdslkjsfkjslkdf')
+  await homePage.search.forText('xyznonexistent123abc')
 
   await t.expect(homePage.search.noResultsMsg.visible).ok()
 })

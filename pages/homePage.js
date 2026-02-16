@@ -1,33 +1,12 @@
-import { Selector as $, t } from 'testcafe'
+import { Selector as $ } from 'testcafe'
 import basePage from './basePage'
 import search from './searchModule'
 
 const homePage = {
   url: '',
-  // include modules...
   search,
-  posts: $('.post-title'),
-  siteTitle: $('h1'),
-  githubLink: $('#github-social'),
-  loadMoreBtn: $('#load-more'),
-
-  /**
-   * test if post title exists
-   * @param  {string} postTitle
-   * @return {bool}
-   */
-  async postTitleExists (postTitle) {
-    return await $('a').withText(postTitle).exists
-  },
-
-  /**
-   * Page back till we find the post title or run out of posts
-   * @param  {string} postTitle
-   * @return {bool}
-   */
-  async findPostByPaging (postTitle) {
-    await t.click(this.loadMoreBtn)
-    return await this.postTitleExists(postTitle) ? true : await this.findPostByPaging(postTitle)
-  }
+  posts: $('a[href^="https://github.com/"]'),
+  siteTitle: $('h1, h2, h3').withText(/Github User/i),
+  searchInput: $('input[type="text"], input[type="search"], input[placeholder*="Search"], input[placeholder*="search"]')
 }
 export default { ...basePage, ...homePage }
