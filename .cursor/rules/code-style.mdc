@@ -1,0 +1,37 @@
+---
+description: Minimize comments; English only; no magic numbers
+alwaysApply: true
+---
+
+# Code Style
+
+## Comments
+
+- Add comments only when the code or variable names are not self-explanatory.
+- All comments must be in English.
+
+## Documentation
+
+- All documentation (README, docs, JSDoc, etc.) must be in English.
+
+## Magic Numbers
+
+- Do not use "magic numbers" or unclear string literals in code.
+- Extract numeric and string constants into named variables or constants with clear, descriptive names.
+
+```javascript
+// ❌ BAD
+if (status === 3) { ... }
+await delay(5000);
+const limit = 20;
+
+// ✅ GOOD
+const STATUS_COMPLETED = 3;
+if (status === STATUS_COMPLETED) { ... }
+
+const RETRY_DELAY_MS = 5000;
+await delay(RETRY_DELAY_MS);
+
+const DEFAULT_PAGE_SIZE = 20;
+const limit = DEFAULT_PAGE_SIZE;
+```

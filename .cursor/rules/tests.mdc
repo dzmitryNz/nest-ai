@@ -1,0 +1,9 @@
+---
+description: When working on tests, edit only tests; notify user if code changes needed
+alwaysApply: true
+---
+
+# Test Work Rules
+
+- When working on tests, **modify only test files**. Do not change application or source code.
+- If you determine that application code needs to be fixed, **do not change it**. Notify the user and describe what should be changed and why.
